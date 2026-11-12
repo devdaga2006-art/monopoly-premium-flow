@@ -39,6 +39,9 @@ export default function ProductDetailPage() {
   const url = `${SITE}/products/${slug}`;
   const title = `${p.fullName} Supplier in India | Price, Grades & Specs | Monopolymers`;
   const desc = `${p.shortDesc} Bulk ${p.code} granules with typical MFI, density & tensile specs. Same-day dispatch from Mumbai & Vasai. Since 1996.`;
+  const documentsRequest = encodeURIComponent(
+    `Hi, I need the Technical Data Sheet (TDS) and Certificate of Analysis (COA) for ${p.fullName} (${p.code}). Please share the available grade-specific documents, including Melt Flow Index, tensile strength, and density details.`,
+  );
   const related = POLYMERS.filter((x) => x.slug !== p.slug).slice(0, 4);
   const relatedApplications = APPLICATIONS.filter((a) => a.recommendedPolymers.includes(p.slug));
 
@@ -141,6 +144,15 @@ export default function ProductDetailPage() {
             <Button asChild size="lg" variant="outline" className="border-black/40 text-black hover:bg-black/10 hover:text-black">
               <a href="https://wa.me/919322060428" target="_blank" rel="noopener">
                 WhatsApp Sales
+              </a>
+            </Button>
+            <Button asChild size="lg" className="bg-red-gradient">
+              <a
+                href={`https://wa.me/919322060428?text=${documentsRequest}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Request TDS &amp; COA on WhatsApp
               </a>
             </Button>
           </div>
