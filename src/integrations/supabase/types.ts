@@ -23,6 +23,7 @@ export type Database = {
           is_approved: boolean
           post_slug: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body: string
@@ -55,6 +56,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -90,6 +92,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
