@@ -86,10 +86,10 @@ function render(template: string, m: PageMeta): string {
   const head = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    `<link rel="canonical" href="${url}" data-rh="true" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:url" content="${url}" data-rh="true" />`,
     `<meta property="og:type" content="${m.ogType ?? "website"}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,

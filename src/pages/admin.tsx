@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Seo } from "@/lib/Seo";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -113,8 +114,8 @@ export default function AdminPage() {
 
   return (
     <>
+      <Seo title="Enquiries · MONOPOLYMERS Admin" />
       <Helmet>
-        <title>Enquiries · MONOPOLYMERS Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">

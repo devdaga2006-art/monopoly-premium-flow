@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 
 interface SeoProps {
   title: string;
@@ -21,22 +22,22 @@ interface SeoProps {
 export function Seo({
   title,
   description,
-  canonical,
   ogTitle,
   ogDescription,
   ogImage,
-  ogUrl,
   ogType = "website",
   preloadImage,
   jsonLd,
 }: SeoProps) {
+  const { pathname } = useLocation();
+  const pageUrl = `https://monopolymers.in${pathname.replace(/\/+$/, "") || "/"}`;
   const t = ogTitle ?? title;
   const d = ogDescription ?? description;
   return (
     <Helmet>
       <title>{title}</title>
       {description && <meta name="description" content={description} />}
-      {canonical && <link rel="canonical" href={canonical} />}
+      <link rel="canonical" href={pageUrl} />
       {preloadImage && (
         <link
           rel="preload"
@@ -49,7 +50,7 @@ export function Seo({
       )}
       <meta property="og:title" content={t} />
       {d && <meta property="og:description" content={d} />}
-      {ogUrl && <meta property="og:url" content={ogUrl} />}
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:type" content={ogType} />
       {ogImage && <meta property="og:image" content={ogImage} />}
       <meta name="twitter:card" content="summary_large_image" />
