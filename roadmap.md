@@ -1,0 +1,1 @@
+- Complete and verify the AI sales chatbot: one conversation per visit (no transcript persistence), secure streaming answers grounded in polymer data, validated quote capture saved to /admin, and manual WhatsApp handoff to +91 90045 02225. Automatic notifications remain paused.
